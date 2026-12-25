@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DepthCam — Privacy &amp; Support</title>
+<meta name="description" content="Privacy policy and support for DepthCam, an iPhone app that draws photos from their depth.">
+<meta name="theme-color" content="#d6e3e8">
+<link rel="icon" href="icon.png">
+<style>
+  /* The app's own colors, ground glass and marks. The app is light only: so is this page. */
+  :root {
+    color-scheme: light;
+    --mist: #d6e3e8;
+    --ink: #1a3b52;
+    --accent: #2e5e7a;
+    --metal: #51839c;
+    --pale: #aac5d3;
+    --line: rgb(26 59 82 / 0.16);
+    --serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+    --gutter: clamp(12px, 3vw, 40px);
+    --inset: clamp(20px, 4vw, 56px);
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--ink);
+    background: var(--mist) url(dither.svg) 50% 0 / 1024px;
+    font: 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  .wrap { max-width: 1160px; margin: 0 auto; padding-inline: var(--gutter); }
+  .inset { padding-inline: var(--inset); }
+  p { margin: 0 0 14px; text-wrap: pretty; }
+  p:last-child { margin-bottom: 0; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  h1, h2 { font-family: var(--serif); font-weight: 300; margin: 0; text-wrap: balance; }
+
+  /* StudioGlass: a frosted sheet with a fine grain and a light edge. */
+  .glass {
+    position: relative; isolation: isolate; border-radius: 24px;
+    background:
+      linear-gradient(135deg, rgb(255 255 255 / 0.36), rgb(255 255 255 / 0.10) 50%, rgb(26 59 82 / 0.05)),
+      rgb(225 234 238 / 0.22);
+    -webkit-backdrop-filter: blur(1.8px); backdrop-filter: blur(1.8px);
+    box-shadow: 0 3px 24px rgb(26 59 82 / 0.12);
+  }
+  .glass::before, .glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1; }
+  .glass::before { background: url(grain.png) 0 0 / 96px; }
+  .glass::after {
+    padding: 1px; background: linear-gradient(135deg, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.24) 50%, rgb(26 59 82 / 0.16));
+    -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+
+  .hero { overflow-x: clip; }
+  .masthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-block: 22px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand img { width: 54px; height: 54px; display: block; border-radius: 12.5px; box-shadow: 0 2px 10px rgb(26 59 82 / 0.14); }
+  .brand strong { display: block; font: 300 1.625rem/1.15 var(--serif); }
+  .brand span { font-size: 0.875rem; color: var(--accent); }
+  nav { display: flex; gap: 10px; }
+  nav a { font-weight: 500; font-size: 0.9375rem; line-height: 1; color: var(--ink); text-decoration: none; white-space: nowrap; padding: 15px 18px; }
+  nav a.glass:hover { background: #fff; }
+  .intro { padding-block: 28px 0; }
+  h1 { font-size: clamp(2.625rem, 1.7rem + 4.1vw, 4.75rem); line-height: 1.04; letter-spacing: -0.025em; margin-bottom: 22px; }
+  .promise { font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem); line-height: 1.5; max-width: 30em; }
+  .sphere { display: block; width: min(100% + 16px, 600px); height: auto; margin: 30px -16px 0 auto; }
+
+  main.wrap { margin-top: 36px; }
+  .sheet { padding-block: clamp(30px, 5vw, 52px) clamp(30px, 5vw, 56px); }
+  .sheet + .sheet { margin-top: 14px; }
+  h2 { font-size: clamp(2.125rem, 1.7rem + 1.6vw, 2.875rem); line-height: 1.1; letter-spacing: -0.02em; }
+  .updated { color: var(--accent); margin: 8px 0 30px; }
+  .entry { padding-block: 26px; border-top: 1px solid var(--line); }
+  .entry:last-child { padding-bottom: 0; }
+  h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.35; margin: 0 0 8px; color: var(--accent); }
+  .entry > div, .contact { max-width: 42rem; }
+
+  .support h2 { margin-bottom: 18px; }
+  .mail {
+    display: inline-block; margin: 6px 0 20px; font-weight: 600; line-height: 1.3; color: #fff; background: var(--accent);
+    text-decoration: none; border-radius: 999px; padding: 15px 26px; overflow-wrap: anywhere; text-align: center;
+  }
+  .mail:hover { background: var(--ink); }
+  .tips { margin-top: 40px; }
+  .tips > h3 { margin-bottom: 14px; }
+  .marks { list-style: none; margin: 0; padding: 0; }
+  .marks li { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 0 18px; padding-block: 18px; border-top: 1px solid var(--line); }
+  .marks img { width: 46px; height: 40px; object-fit: contain; margin-top: 2px; }
+  .marks strong { display: block; font-weight: 600; color: var(--accent); }
+  .touch { margin: 0; }
+  .touch div { padding-block: 13px; border-top: 1px solid var(--line); }
+  .touch dt { font-weight: 600; }
+  .touch dd { margin: 0; }
+  em { font-style: normal; font-weight: 600; }
+
+  footer { font-size: 0.875rem; padding-block: 26px 40px; color: var(--accent); }
+  footer p { max-width: 60rem; }
+
+  @media (min-width: 900px) {
+    .masthead { padding-block: 26px; }
+    .opening { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); align-items: center; gap: 24px; padding-block: 8px 12px; }
+    .intro { padding-block: 0; }
+    .promise { max-width: 22em; }
+    .sphere { width: calc(100% + 56px); margin: 0 -56px 0 0; }
+    .entry { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 48px; padding-block: 32px; }
+    .marks { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+    .touch { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (prefers-reduced-transparency: reduce) { .glass { background: #e4ecf0; -webkit-backdrop-filter: none; backdrop-filter: none; } .glass::before { display: none; } }
+  @media print {
+    body { background: #fff; color: #000; font-size: 11pt; }
+    .glass { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .glass::before, .glass::after, .sphere, nav { display: none; }
+    .opening { display: block; } .intro, main.wrap { padding-block: 0; margin: 0; }
+    .mail { background: none; color: #000; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="masthead inset">
+      <div class="brand">
+        <img src="icon.png" alt="" width="54" height="54">
+        <div><strong>DepthCam</strong><span>by DoudesukaBrotha</span></div>
+      </div>
+      <nav>
+        <a class="glass" href="#privacy">Privacy Policy</a>
+        <a class="glass" href="#support">Support</a>
+      </nav>
+    </div>
+    <div class="opening inset">
+    <div class="intro">
+      <h1>Photos, drawn from their depth.</h1>
+      <p class="promise">DepthCam works entirely on your iPhone. It does not collect personal data, it does not track you, and your photos stay with you.</p>
+    </div>
+    <img class="sphere" src="sphere.svg" width="1082" height="927" alt="">
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="privacy" class="glass sheet inset">
+    <h2>Privacy Policy</h2>
+    <p class="updated">Effective December 25, 2026</p>
+
+    <div class="entry">
+      <h3>Your photos</h3>
+      <div>
+        <p>Photos you open in DepthCam are processed only on your iPhone. If a photo already contains depth, as portraits often do, DepthCam reads it from the file. If it does not, DepthCam estimates the depth with a model that is part of the app and runs on your device. Your photos are never uploaded to us or to anyone else.</p>
+        <p>You open a photo with Apple's photo picker, which gives DepthCam only the photo you choose. DepthCam cannot see the rest of your library.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <h3>No internet connection</h3>
+      <div>
+        <p>DepthCam has no servers and does not connect to the internet. Everything it does works offline.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <h3>Images you export</h3>
+      <div>
+        <p>Exported images are new PNG files. They do not carry over the information stored in the original photo, such as its location, date or camera.</p>
+        <p>If you save an image to Photos, DepthCam asks only for permission to add it. If you share it, you decide where it goes.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <h3>Data stored on your device</h3>
+      <div>
+        <p>DepthCam keeps the presets you save, inside the app on your iPhone. A preset contains only its name, its date and the position of the controls, never a photo. You can delete a preset at any time from the <em>Presets</em> button, and all of them are removed when you delete the app.</p>
+        <p>DepthCam does not keep the photos you open. The temporary files it needs while it works on an image stay on your device and are deleted.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <h3>No accounts, analytics or advertising</h3>
+      <div>
+        <p>DepthCam has no sign-in, no analytics, no advertising and no third-party tracking.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <h3>Beta testing with TestFlight</h3>
+      <div>
+        <p>If you test DepthCam through Apple's TestFlight, Apple may share with us the information described in TestFlight's terms, such as crash reports, basic device information and any feedback or screenshots you choose to send. We use it only to fix problems and improve the app.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <h3>Contacting us</h3>
+      <div>
+        <p>If you write to us by email, we receive only what you choose to include, and we use it only to reply and improve the app.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <h3>Children</h3>
+      <div>
+        <p>DepthCam does not knowingly collect information from anyone, including children.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <h3>Changes</h3>
+      <div>
+        <p>If this policy changes, the updated version will be published on this page with a new effective date.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="support" class="glass sheet inset support">
+    <h2>Support</h2>
+    <div class="contact">
+      <p>Questions, problems or ideas? Write to us.</p>
+      <a class="mail" href="mailto:doudesukabrotha@gmail.com">doudesukabrotha@gmail.com</a>
+      <p>Please include your iPhone model, your iOS version and the DepthCam version shown in the App Store or TestFlight. If you are testing through TestFlight, you can also take a screenshot and send it as feedback.</p>
+      <p>DepthCam needs an iPhone with iOS 17 or later.</p>
+    </div>
+
+    <div class="tips">
+      <h3>One tip for each panel</h3>
+      <ul class="marks">
+        <li><img src="tab-depth.svg" alt=""><div><strong>Depth</strong>Turn on <em>Depth origin</em>, choose <em>Pick point</em> and tap the photo. Depth is then measured from that point instead of from the camera.</div></li>
+        <li><img src="tab-adjustments.svg" alt=""><div><strong>Adjustments</strong>If an area turns white all over, raise <em>Fade whites</em>. It becomes a gradient, white only in the middle.</div></li>
+        <li><img src="tab-dithering.svg" alt=""><div><strong>Dithering</strong>Raise <em>Size</em> for larger marks. In Ordered, Dots, ASCII, Atkinson and Pixelate, <em>Size by tone</em> makes some of them smaller, following the light of the picture.</div></li>
+        <li><img src="tab-optics.svg" alt=""><div><strong>Optics</strong>Use the mask to keep an effect inside or outside one area, and choose which effects follow it.</div></li>
+      </ul>
+    </div>
+
+    <div class="tips">
+      <h3>On the picture and the sliders</h3>
+      <dl class="touch">
+        <div><dt>Tap the picture</dt><dd>See it full screen. Tap again to go back.</dd></div>
+        <div><dt>Hold the picture</dt><dd>Compare it with its depth.</dd></div>
+        <div><dt>Double-tap a slider thumb</dt><dd>Restore its default.</dd></div>
+        <div><dt>Tap beside a slider thumb</dt><dd>Move it by a tenth of its range.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap"><div class="inset">
+  <p>Depth estimation uses Depth Anything V2 Small, licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</p>
+  <p>© 2026 DoudesukaBrotha</p>
+</div></footer>
+</body>
+</html>
